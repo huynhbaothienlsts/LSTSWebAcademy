@@ -18,6 +18,7 @@ test("lesson 1 contains the complete gated learning and report flow",async()=>{
 test("lessons 2-16 contain theory, interaction, reports, and sequential gates",async()=>{
   const curriculum=await readFile(new URL("../app/lesson-curriculum.ts",import.meta.url),"utf8");
   const engine=await readFile(new URL("../app/structured-lesson.tsx",import.meta.url),"utf8");
+  const depth=await readFile(new URL("../app/lesson-depth.ts",import.meta.url),"utf8");
   const typography=await readFile(new URL("../app/lesson-system.css",import.meta.url),"utf8");
   for(let id=2;id<=16;id+=1) assert.match(curriculum,new RegExp(`\\{id:${id},title:`));
   for(const field of ["kud:","concepts:","check:","practice:","apply:","deliverable:"]) assert.ok(curriculum.includes(field),`missing curriculum field: ${field}`);
@@ -25,6 +26,11 @@ test("lessons 2-16 contain theory, interaction, reports, and sequential gates",a
   assert.match(engine,/localStorage\.setItem/);
   assert.match(engine,/LESSON REPORT/);
   assert.match(engine,/window\.print\(\)/);
+  assert.match(engine,/lsts-student-profile-v1/);
+  assert.match(engine,/HỌ VÀ TÊN/);
+  assert.match(engine,/LỚP/);
+  for(let id=2;id<=16;id+=1) assert.match(depth,new RegExp(`${id}:\\{source:`));
+  assert.ok((depth.match(/challenge:/g)||[]).length>=45);
   assert.match(typography,/Segoe UI/);
   assert.match(typography,/Noto Sans/);
 });
